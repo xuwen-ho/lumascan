@@ -199,20 +199,22 @@ export default function ScanPage() {
   // --- VIEW: IDLE (Connect Device) ---
   if (status === 'IDLE') {
     return (
-      <div className="h-full flex flex-col items-center justify-center px-6 py-8 text-center bg-[#FDFBF7]">
-        {/* Device Platform Card - Apple Liquid Glass */}
-        <div className="mb-12 relative flex flex-col items-center">
-          <div className="absolute inset-0 bg-[#C5A059] rounded-[40px] blur-3xl opacity-10"></div>
-          <div className="relative bg-gradient-to-b from-white/40 to-white/20 backdrop-blur-2xl rounded-[40px] px-24 shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60">
+      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center gap-8 px-6 py-12 text-center bg-[#FDFBF7]">
+        {/* Device Platform Card*/}
+        <div className="relative flex flex-col items-center w-72 h-[340px]">
+          <div className="absolute inset-0 bg-[#C5A059] rounded-[60px] blur-3xl opacity-10"></div>
+          <div className="relative bg-white/80 backdrop-blur-2xl rounded-[60px] w-full h-full flex flex-col items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-stone-200">
             <LumaScanDevice state="idle" />
-            <p className="mt-10 text-xs text-stone-400 font-medium tracking-[0.2em] uppercase text-center">LumaScan Pro</p>
+            <p className="mt-8 text-xs text-stone-400 font-medium tracking-[0.2em] uppercase text-center">LumaScan Pro</p>
           </div>
         </div>
 
-        <h1 className="serif text-3xl text-stone-900 mb-4">Connect Device</h1>
-        <p className="text-stone-500 font-light text-sm max-w-[260px] mx-auto leading-relaxed mb-12">
-          Pair your LumaScan device to begin spectral analysis.
-        </p>
+        <div className="flex flex-col items-center">
+          <h1 className="serif text-3xl text-stone-900 mb-4">Connect Device</h1>
+          <p className="text-stone-500 font-light text-sm max-w-[260px] mx-auto leading-relaxed">
+            Pair your LumaScan device to begin spectral analysis.
+          </p>
+        </div>
 
         <button 
           onClick={handleConnect}
@@ -228,24 +230,27 @@ export default function ScanPage() {
   // --- VIEW: CONNECTING ---
   if (status === 'CONNECTING') {
     return (
-      <div className="h-full flex flex-col items-center justify-center px-6 py-8 text-center bg-[#FDFBF7]">
-        <div className="mb-12 relative flex flex-col items-center">
-          <div className="relative bg-gradient-to-b from-white/40 to-white/20 backdrop-blur-2xl rounded-[40px] px-16 pt-14 pb-12 shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60">
+      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center gap-12 px-6 py-12 text-center bg-[#FDFBF7]">
+        <div className="relative flex flex-col items-center w-72 h-[340px]">
+          <div className="absolute inset-0 bg-[#C5A059] rounded-[60px] blur-3xl opacity-10"></div>
+          <div className="relative bg-white/80 backdrop-blur-2xl rounded-[60px] w-full h-full flex flex-col items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-stone-200">
             <LumaScanDevice state="connecting" />
-            <p className="mt-10 text-xs text-[#C5A059] font-medium tracking-[0.2em] uppercase text-center">Connecting...</p>
+            <p className="mt-8 text-xs text-[#C5A059] font-medium tracking-[0.2em] uppercase text-center">Connecting...</p>
           </div>
         </div>
 
-        <h1 className="serif text-2xl text-stone-900 mb-8">Establishing Connection</h1>
+        <div className="flex flex-col items-center">
+          <h1 className="serif text-2xl text-stone-900 mb-8">Establishing Connection</h1>
 
-        {/* Progress Bar */}
-        <div className="w-64 h-2 bg-stone-200 rounded-full overflow-hidden mb-4">
-          <div 
-            className="h-full bg-gradient-to-r from-[#C5A059] to-[#D4B06A] transition-all duration-100 ease-out rounded-full"
-            style={{ width: `${connectionProgress}%` }}
-          ></div>
+          {/* Progress Bar */}
+          <div className="w-64 h-2 bg-stone-200 rounded-full overflow-hidden mb-4">
+            <div 
+              className="h-full bg-gradient-to-r from-[#C5A059] to-[#D4B06A] transition-all duration-100 ease-out rounded-full"
+              style={{ width: `${connectionProgress}%` }}
+            ></div>
+          </div>
+          <p className="text-stone-400 text-sm font-medium">{connectionProgress}%</p>
         </div>
-        <p className="text-stone-400 text-sm font-medium">{connectionProgress}%</p>
       </div>
     );
   }
@@ -253,24 +258,26 @@ export default function ScanPage() {
   // --- VIEW: CONNECTED (Ready to Scan) ---
   if (status === 'CONNECTED') {
     return (
-      <div className="h-full flex flex-col items-center justify-center px-6 py-8 text-center bg-[#FDFBF7]">
+      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center gap-12 px-6 py-12 text-center bg-[#FDFBF7]">
         {/* Connected Device */}
-        <div className="mb-12 relative flex flex-col items-center">
-          <div className="absolute inset-0 bg-green-500 rounded-[40px] blur-3xl opacity-5"></div>
-          <div className="relative bg-gradient-to-b from-white/40 to-white/20 backdrop-blur-2xl rounded-[40px] px-16 pt-14 pb-12 shadow-[0_8px_32px_rgba(0,0,0,0.08)] border border-white/60">
+        <div className="relative flex flex-col items-center w-72 h-[340px]">
+          <div className="absolute inset-0 bg-green-500 rounded-[60px] blur-3xl opacity-5"></div>
+          <div className="relative bg-white/80 backdrop-blur-2xl rounded-[60px] w-full h-full flex flex-col items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-stone-200">
             <LumaScanDevice state="connected" />
-            <p className="mt-10 text-xs text-green-500 font-medium tracking-[0.2em] uppercase text-center">Connected</p>
+            <p className="mt-8 text-xs text-green-500 font-medium tracking-[0.2em] uppercase text-center">Connected</p>
           </div>
         </div>
 
-        <h1 className="serif text-3xl text-stone-900 mb-4">Ready to Scan</h1>
-        <p className="text-stone-500 font-light text-sm max-w-[260px] mx-auto leading-relaxed mb-12">
-          Position the device near the product to analyze its composition.
-        </p>
+        <div className="flex flex-col items-center">
+          <h1 className="serif text-3xl text-stone-900 mb-4">Ready to Scan</h1>
+          <p className="text-stone-500 font-light text-sm max-w-[260px] mx-auto leading-relaxed">
+            Position the device near the product to analyze its composition.
+          </p>
+        </div>
 
         <button 
           onClick={handleStartScan}
-          className="relative w-36 h-36 rounded-full border border-[#C5A059]/30 flex items-center justify-center bg-gradient-to-br from-white to-[#F5F5F4] shadow-2xl shadow-[#C5A059]/20 group transition-transform active:scale-95"
+          className="relative w-26 h-26 rounded-full border border-[#C5A059]/30 flex items-center justify-center bg-gradient-to-br from-white to-[#F5F5F4] shadow-2xl shadow-[#C5A059]/20 group transition-transform active:scale-95"
         >
           <div className="absolute inset-0 bg-[#C5A059] rounded-full blur-3xl opacity-20 animate-pulse"></div>
           <div className="relative text-stone-800 flex flex-col items-center">
@@ -285,22 +292,22 @@ export default function ScanPage() {
   // --- VIEW: SCANNING (Luxury "Breathing" Animation) ---
   if (status === 'SCANNING') {
     return (
-      <div className="h-full flex flex-col items-center justify-center bg-stone-900 text-[#FDFBF7]">
+      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center gap-6 bg-[#FDFBF7] text-[#FDFBF7]">
         {/* Device in scanning mode */}
-        <div className="mb-8">
+        <div>
           <LumaScanDevice state="scanning" />
         </div>
 
         {/* The "Aurora" Effect */}
-        <div className="relative w-48 h-48 flex items-center justify-center mb-8">
+        {/* <div className="relative w-48 h-48 flex items-center justify-center">
           <div className="absolute w-full h-full border border-stone-700 rounded-full animate-[spin_10s_linear_infinite] opacity-30"></div>
           <div className="absolute w-36 h-36 border border-[#C5A059] rounded-full animate-breathe opacity-50"></div>
           <div className="absolute w-24 h-24 border border-[#C5A059]/30 rounded-full animate-[breathe_3s_ease-in-out_infinite_0.5s] opacity-30"></div>
           <div className="w-3 h-3 bg-[#C5A059] rounded-full shadow-[0_0_30px_10px_rgba(197,160,89,0.5)]"></div>
-        </div>
+        </div> */}
         
         <h2 className="serif text-2xl tracking-wide mb-3">Acquiring Spectra</h2>
-        <p className="text-[#C5A059] text-xs font-bold tracking-[0.2em] uppercase animate-pulse mb-6">
+        <p className="text-[#C5A059] text-xs font-bold tracking-[0.2em] uppercase animate-pulse">
           Calibrating Sensors...
         </p>
 
@@ -319,7 +326,7 @@ export default function ScanPage() {
     const detectedProduct = PRODUCT_DATABASE[0]; // La Mer Essential Tonic
     
     return (
-      <div className="h-full flex items-center justify-center p-6 bg-[#FDFBF7]">
+      <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-6 bg-[#FDFBF7]">
         <div className="w-full bg-white p-8 rounded-2xl shadow-2xl border-t-4 border-[#C5A059]">
           <p className="text-xs text-[#C5A059] font-bold tracking-[0.2em] uppercase mb-8 text-center">Match Detected</p>
           
