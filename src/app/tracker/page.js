@@ -32,7 +32,7 @@ export default function TrackerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7]">
+    <div className="h-full bg-[#FDFBF7] overflow-hidden">
       {/* Header */}
       <div className="sticky top-0 z-10 bg-[#FDFBF7] border-b border-gray-200 px-6 py-4">
         <div className="flex items-center justify-between">
@@ -58,15 +58,14 @@ export default function TrackerPage() {
       <div className="px-6 py-8 border-b border-gray-200">
         <div className="relative">
           {/* Main Image Display */}
-          <div className="aspect-[3/4] bg-gray-100 rounded-lg overflow-hidden mb-4 relative">
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center text-gray-400">
-                <svg className="w-16 h-16 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                <p className="text-sm">Skin Photo</p>
-                <p className="text-xs mt-1">{JOURNAL_ENTRIES[currentImageIndex].date}</p>
-              </div>
+          <div className="aspect-[3/3] bg-gray-100 rounded-lg overflow-hidden mb-4 relative">
+            <img 
+              src={JOURNAL_ENTRIES[currentImageIndex].photoUrl} 
+              alt={`Skin photo from ${JOURNAL_ENTRIES[currentImageIndex].date}`}
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full">
+              <p className="text-xs text-white">{JOURNAL_ENTRIES[currentImageIndex].date}</p>
             </div>
             
             {/* Add Photo Button */}
@@ -234,11 +233,11 @@ export default function TrackerPage() {
               {JOURNAL_ENTRIES.map((entry, index) => (
                 <div key={entry.date} className="flex-shrink-0 w-20">
                   <div className="aspect-square bg-gray-100 rounded-lg relative overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <svg className="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                      </svg>
-                    </div>
+                    <img 
+                      src={entry.photoUrl} 
+                      alt={`Skin photo from ${entry.date}`}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   {/* Skin Condition Tag */}
                   {entry.skinCondition && (

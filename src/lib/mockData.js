@@ -163,31 +163,31 @@ export const MOCK_DB = PRODUCT_DATABASE;
 export const JOURNAL_ENTRIES = [
   {
     date: "2025-12-18",
-    photoUrl: "/assets/face-scan-01.jpg",
+    photoUrl: "/skin_tracker/good1.png",
     skinCondition: "Good",
     productsUsed: ["skii_essence", "lamer_cream"]
   },
   {
     date: "2025-12-17",
-    photoUrl: "/assets/face-scan-02.jpg",
+    photoUrl: "/skin_tracker/verygood.png",
     skinCondition: "Very Good",
     productsUsed: ["skii_essence", "lamer_cream", "lamer_tonic"]
   },
   {
     date: "2025-12-16",
-    photoUrl: "/assets/face-scan-03.jpg",
+    photoUrl: "/skin_tracker/good2.png",
     skinCondition: "Good",
     productsUsed: ["lamer_tonic", "lamer_cream"]
   },
   {
     date: "2025-12-15",
-    photoUrl: "/assets/face-scan-04.jpg",
+    photoUrl: "/skin_tracker/fair.png",
     skinCondition: "Fair",
     productsUsed: ["skii_essence", "drunk_elephant"]
   },
   {
     date: "2025-12-14",
-    photoUrl: "/assets/face-scan-05.jpg",
+    photoUrl: "/skin_tracker/good3.png",
     skinCondition: "Good",
     productsUsed: ["lamer_tonic", "tatcha_dewy"]
   },
