@@ -19,7 +19,7 @@ export default function BottomNav() {
       </div>
 
       {/* Main nav bar */}
-      <nav className="glass-panel shadow-2xl shadow-stone-200/50 flex justify-between items-center px-8 py-4 pb-6">
+      <nav className="glass-panel bg-[#FDFBF7] shadow-2xl shadow-stone-200/50 flex justify-between items-center px-8 py-4 pb-6">
         {/* Cabinet */}
         <Link 
           href="/shelf" 
