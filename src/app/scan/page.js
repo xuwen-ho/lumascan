@@ -14,8 +14,8 @@ function LumaScanDevice({ state = 'idle', screenContent = null }) {
       case 'idle':
         return (
           <div className="flex items-center justify-center h-full">
-            <div className="w-3 h-3 rounded-full bg-stone-500"></div>
-          </div>
+             {/* <div className="w-3 h-3 rounded-full bg-stone-500"></div> */}
+           </div>
         );
       case 'connecting':
         return (
@@ -42,13 +42,28 @@ function LumaScanDevice({ state = 'idle', screenContent = null }) {
     }
   };
 
+  const getSensorLightColor = () => {
+    switch (state) {
+      case 'idle':
+        return 'bg-stone-700 animate-[pulse_2s_ease-in-out_infinite]';
+      case 'connecting':
+        return 'bg-amber-400 animate-pulse';
+      case 'connected':
+        return 'bg-green-400 animate-[pulse_1.5s_ease-in-out_infinite]';
+      case 'scanning':
+        return 'bg-[#C5A059] animate-[ping_1s_ease-in-out_infinite]';
+      default:
+        return 'bg-stone-700';
+    }
+  };
+
   return (
     <div className="w-28 h-64 mx-auto relative">
       {/* Device Body - Pink/Rose Gold */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#E8B4A0] via-[#DDA68E] to-[#D49A82] rounded-[32px] shadow-xl">
-        {/* Top camera/sensor hole */}
+        {/* Top camera/sensor hole with status light */}
         <div className="absolute top-4 left-1/2 -translate-x-1/2 w-5 h-7 bg-stone-900 rounded-full flex items-center justify-center">
-          <div className="w-2 h-2 rounded-full bg-black"></div>
+          <div className={`w-2 h-2 rounded-full transition-all duration-300 ${getSensorLightColor()}`}></div>
         </div>
         
         {/* Main Display Screen - Black */}
@@ -199,18 +214,18 @@ export default function ScanPage() {
   // --- VIEW: IDLE (Connect Device) ---
   if (status === 'IDLE') {
     return (
-      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center gap-8 px-6 py-12 text-center bg-[#FDFBF7]">
+      <div className="h-[calc(100vh-7rem)] flex flex-col items-center justify-center gap-6 px-6 text-center bg-[#FDFBF7]">
         {/* Device Platform Card*/}
-        <div className="relative flex flex-col items-center w-72 h-[340px]">
+        <div className="relative flex flex-col items-center w-64 h-[320px]">
           <div className="absolute inset-0 bg-[#C5A059] rounded-[60px] blur-3xl opacity-10"></div>
           <div className="relative bg-white/80 backdrop-blur-2xl rounded-[60px] w-full h-full flex flex-col items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-stone-200">
             <LumaScanDevice state="idle" />
-            <p className="mt-8 text-xs text-stone-400 font-medium tracking-[0.2em] uppercase text-center">LumaScan Pro</p>
+            <p className="mt-6 text-xs text-stone-400 font-medium tracking-[0.2em] uppercase text-center">LumaScan Pro</p>
           </div>
         </div>
 
         <div className="flex flex-col items-center">
-          <h1 className="serif text-3xl text-stone-900 mb-4">Connect Device</h1>
+          <h1 className="serif text-2xl text-stone-900 mb-2">Connect Device</h1>
           <p className="text-stone-500 font-light text-sm max-w-[260px] mx-auto leading-relaxed">
             Pair your LumaScan device to begin spectral analysis.
           </p>
@@ -218,7 +233,7 @@ export default function ScanPage() {
 
         <button 
           onClick={handleConnect}
-          className="flex items-center gap-3 bg-[#1C1917] text-white px-10 py-4 text-sm tracking-widest uppercase hover:bg-stone-800 transition active:scale-95 rounded-lg shadow-lg"
+          className="flex items-center gap-3 bg-[#1C1917] text-white px-10 py-3 text-sm tracking-widest uppercase hover:bg-stone-800 transition active:scale-95 rounded-lg shadow-lg"
         >
           <WifiIcon className="w-5 h-5" />
           Connect
@@ -230,20 +245,20 @@ export default function ScanPage() {
   // --- VIEW: CONNECTING ---
   if (status === 'CONNECTING') {
     return (
-      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center gap-12 px-6 py-12 text-center bg-[#FDFBF7]">
-        <div className="relative flex flex-col items-center w-72 h-[340px]">
+      <div className="h-[calc(100vh-7rem)] flex flex-col items-center justify-center gap-8 px-6 text-center bg-[#FDFBF7]">
+        <div className="relative flex flex-col items-center w-64 h-[320px]">
           <div className="absolute inset-0 bg-[#C5A059] rounded-[60px] blur-3xl opacity-10"></div>
           <div className="relative bg-white/80 backdrop-blur-2xl rounded-[60px] w-full h-full flex flex-col items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-stone-200">
             <LumaScanDevice state="connecting" />
-            <p className="mt-8 text-xs text-[#C5A059] font-medium tracking-[0.2em] uppercase text-center">Connecting...</p>
+            <p className="mt-6 text-xs text-[#C5A059] font-medium tracking-[0.2em] uppercase text-center">Connecting...</p>
           </div>
         </div>
 
         <div className="flex flex-col items-center">
-          <h1 className="serif text-2xl text-stone-900 mb-8">Establishing Connection</h1>
+          <h1 className="serif text-2xl text-stone-900 mb-6">Establishing Connection</h1>
 
           {/* Progress Bar */}
-          <div className="w-64 h-2 bg-stone-200 rounded-full overflow-hidden mb-4">
+          <div className="w-64 h-2 bg-stone-200 rounded-full overflow-hidden mb-3">
             <div 
               className="h-full bg-gradient-to-r from-[#C5A059] to-[#D4B06A] transition-all duration-100 ease-out rounded-full"
               style={{ width: `${connectionProgress}%` }}
@@ -258,18 +273,18 @@ export default function ScanPage() {
   // --- VIEW: CONNECTED (Ready to Scan) ---
   if (status === 'CONNECTED') {
     return (
-      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center gap-12 px-6 py-12 text-center bg-[#FDFBF7]">
+      <div className="h-[calc(100vh-7rem)] flex flex-col items-center justify-center gap-6 px-6 text-center bg-[#FDFBF7]">
         {/* Connected Device */}
-        <div className="relative flex flex-col items-center w-72 h-[340px]">
+        <div className="relative flex flex-col items-center w-64 h-[320px]">
           <div className="absolute inset-0 bg-green-500 rounded-[60px] blur-3xl opacity-5"></div>
           <div className="relative bg-white/80 backdrop-blur-2xl rounded-[60px] w-full h-full flex flex-col items-center justify-center shadow-[0_8px_32px_rgba(0,0,0,0.12)] border border-stone-200">
             <LumaScanDevice state="connected" />
-            <p className="mt-8 text-xs text-green-500 font-medium tracking-[0.2em] uppercase text-center">Connected</p>
+            <p className="mt-6 text-xs text-green-500 font-medium tracking-[0.2em] uppercase text-center">Connected</p>
           </div>
         </div>
 
         <div className="flex flex-col items-center">
-          <h1 className="serif text-3xl text-stone-900 mb-4">Ready to Scan</h1>
+          <h1 className="serif text-2xl text-stone-900 mb-2">Ready to Scan</h1>
           <p className="text-stone-500 font-light text-sm max-w-[260px] mx-auto leading-relaxed">
             Position the device near the product to analyze its composition.
           </p>
@@ -277,12 +292,12 @@ export default function ScanPage() {
 
         <button 
           onClick={handleStartScan}
-          className="relative w-26 h-26 rounded-full border border-[#C5A059]/30 flex items-center justify-center bg-gradient-to-br from-white to-[#F5F5F4] shadow-2xl shadow-[#C5A059]/20 group transition-transform active:scale-95"
+          className="relative w-24 h-24 rounded-full border border-[#C5A059]/30 flex items-center justify-center bg-gradient-to-br from-white to-[#F5F5F4] shadow-2xl shadow-[#C5A059]/20 group transition-transform active:scale-95"
         >
           <div className="absolute inset-0 bg-[#C5A059] rounded-full blur-3xl opacity-20 animate-pulse"></div>
           <div className="relative text-stone-800 flex flex-col items-center">
-            <SparklesIcon className="w-8 h-8 text-[#C5A059] mb-2 group-hover:rotate-12 transition-transform" />
-            <span className="serif text-lg italic">Scan</span>
+            <SparklesIcon className="w-7 h-7 text-[#C5A059] mb-1 group-hover:rotate-12 transition-transform" />
+            <span className="serif text-base italic">Scan</span>
           </div>
         </button>
       </div>
@@ -292,7 +307,7 @@ export default function ScanPage() {
   // --- VIEW: SCANNING (Luxury "Breathing" Animation) ---
   if (status === 'SCANNING') {
     return (
-      <div className="min-h-[calc(100vh-80px)] flex flex-col items-center justify-center gap-6 bg-[#FDFBF7] text-[#FDFBF7]">
+      <div className="h-[calc(100vh-7rem)] flex flex-col items-center justify-center gap-6 bg-[#FDFBF7] text-[#FDFBF7]">
         {/* Device in scanning mode */}
         <div>
           <LumaScanDevice state="scanning" />
@@ -326,36 +341,36 @@ export default function ScanPage() {
     const detectedProduct = PRODUCT_DATABASE[0]; // La Mer Essential Tonic
     
     return (
-      <div className="min-h-[calc(100vh-80px)] flex items-center justify-center p-6 bg-[#FDFBF7]">
-        <div className="w-full bg-white p-8 rounded-2xl shadow-2xl border-t-4 border-[#C5A059]">
-          <p className="text-xs text-[#C5A059] font-bold tracking-[0.2em] uppercase mb-8 text-center">Match Detected</p>
+      <div className="h-[calc(100vh-7rem)] flex items-center justify-center p-6 bg-[#FDFBF7]">
+        <div className="w-full bg-white p-6 rounded-2xl shadow-2xl border-t-4 border-[#C5A059]">
+          <p className="text-xs text-[#C5A059] font-bold tracking-[0.2em] uppercase mb-6 text-center">Product Detected</p>
           
           {/* Product Image - Centered */}
-          <div className="flex justify-center mb-8">
-            <div className="w-32 h-32 bg-stone-50 rounded-2xl overflow-hidden border border-stone-100 shadow-sm">
+          <div className="flex justify-center mb-6">
+            <div className="w-28 h-28 bg-stone-50 rounded-2xl overflow-hidden border border-stone-100 shadow-sm">
               <Image 
                 src="/products/lamer_essentialtonic.webp" 
                 alt={detectedProduct.name}
-                width={128}
-                height={128}
+                width={112}
+                height={112}
                 className="w-full h-full object-cover"
               />
             </div>
           </div>
           
-          <h3 className="serif text-2xl text-center text-stone-900 mb-2">{detectedProduct.name}</h3>
-          <p className="text-center text-stone-500 text-sm mb-10 italic">{detectedProduct.brand}</p>
+          <h3 className="serif text-xl text-center text-stone-900 mb-2">{detectedProduct.name}</h3>
+          <p className="text-center text-stone-500 text-sm mb-6 italic">{detectedProduct.brand}</p>
           
-          <div className="space-y-4">
+          <div className="space-y-3">
             <button 
               onClick={() => confirmProduct(detectedProduct)} 
-              className="w-full bg-[#1C1917] text-white py-4 text-sm tracking-widest uppercase hover:bg-stone-800 transition rounded-lg shadow-lg"
+              className="w-full bg-[#1C1917] text-white py-3 text-sm tracking-widest uppercase hover:bg-stone-800 transition rounded-lg shadow-lg"
             >
               Confirm Identity
             </button>
             <button 
               onClick={handleSelectAnotherProduct} 
-              className="w-full text-stone-500 py-4 text-sm tracking-widest uppercase hover:text-stone-700 hover:bg-stone-50 transition border-2 border-stone-200 rounded-lg"
+              className="w-full text-stone-500 py-3 text-sm tracking-widest uppercase hover:text-stone-700 hover:bg-stone-50 transition border-2 border-stone-200 rounded-lg"
             >
               No, This Is Another Product
             </button>
@@ -378,17 +393,17 @@ export default function ScanPage() {
     const isAuth = selectedProduct.isAuthentic;
     
     return (
-      <div className="min-h-screen bg-[#FDFBF7] px-6 pt-6 pb-36">
+      <div className="h-[calc(100vh-7rem)] bg-[#FDFBF7] px-6 pt-4 pb-4 flex flex-col">
         {/* Header */}
-        <div className="flex justify-end mb-4">
+        <div className="flex justify-end mb-2">
           <button onClick={resetScan} className="p-2 rounded-full hover:bg-stone-100 transition">
-            <XMarkIcon className="w-6 h-6 text-stone-400" />
+            <XMarkIcon className="w-5 h-5 text-stone-400" />
           </button>
         </div>
 
         {/* Authenticity Badge */}
-        <div className="text-center mb-6">
-          <span className={`inline-block px-4 py-2 mb-4 text-xs font-bold tracking-[0.15em] uppercase rounded-full ${
+        <div className="text-center mb-3">
+          <span className={`inline-block px-3 py-1 text-xs font-bold tracking-[0.15em] uppercase rounded-full ${
             isAuth 
               ? 'bg-emerald-50 text-emerald-600 border border-emerald-200' 
               : 'bg-red-50 text-red-500 border border-red-200'
@@ -398,44 +413,44 @@ export default function ScanPage() {
         </div>
 
         {/* Score */}
-        <div className="text-center mb-8">
-          <h1 className="serif text-6xl text-stone-900 mb-1">{selectedProduct.matchScore}%</h1>
-          <p className="text-stone-400 text-sm italic">Spectral Purity Match</p>
+        <div className="text-center mb-4">
+          <h1 className="serif text-5xl text-stone-900 mb-1">{selectedProduct.matchScore}%</h1>
+          <p className="text-stone-400 text-xs italic">Spectral Purity Match</p>
         </div>
 
         {/* Product Info Card */}
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-stone-100 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="w-16 h-16 bg-stone-50 rounded-xl overflow-hidden flex-shrink-0 border border-stone-100">
+        <div className="bg-white rounded-xl p-4 shadow-sm border border-stone-100 mb-3">
+          <div className="flex items-center gap-3">
+            <div className="w-14 h-14 bg-stone-50 rounded-xl overflow-hidden flex-shrink-0 border border-stone-100">
               <Image 
                 src={selectedProduct.image} 
                 alt={selectedProduct.name}
-                width={64}
-                height={64}
+                width={56}
+                height={56}
                 className="w-full h-full object-cover"
               />
             </div>
             <div>
               <p className="text-[10px] font-bold text-stone-400 tracking-wider uppercase mb-1">{selectedProduct.brand}</p>
-              <h2 className="serif text-lg text-stone-900 leading-tight">{selectedProduct.name}</h2>
-              <p className="text-xs text-stone-500 mt-1">{selectedProduct.category}</p>
+              <h2 className="serif text-base text-stone-900 leading-tight">{selectedProduct.name}</h2>
+              <p className="text-xs text-stone-500 mt-0.5">{selectedProduct.category}</p>
             </div>
           </div>
         </div>
 
         {/* The Graph */}
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-stone-100 mb-8">
-          <p className="text-[10px] text-stone-400 font-bold uppercase mb-4 tracking-wider">Absorbance Analysis</p>
-          <div className="h-48">
+        <div className="bg-white rounded-xl p-4 shadow-sm border border-stone-100 mb-3 flex-shrink-0">
+          <p className="text-[10px] text-stone-400 font-bold uppercase mb-3 tracking-wider">Absorbance Analysis</p>
+          <div className="h-32">
             <SpectralChart data={selectedProduct.spectralData} />
           </div>
-          <div className="flex justify-center gap-6 mt-4 pt-4 border-t border-stone-100">
+          <div className="flex justify-center gap-6 mt-3 pt-3 border-t border-stone-100">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-[#C5A059]"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-[#C5A059]"></div>
               <span className="text-xs text-stone-500">Reference</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-cyan-600"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-cyan-600"></div>
               <span className="text-xs text-stone-500">Your Scan</span>
             </div>
           </div>
@@ -445,7 +460,7 @@ export default function ScanPage() {
         <button 
           onClick={handleAddToCabinet}
           disabled={addedToCabinet}
-          className={`w-full py-4 text-sm tracking-widest uppercase transition rounded-sm ${
+          className={`w-full py-3 text-sm tracking-widest uppercase transition rounded-lg ${
             addedToCabinet 
               ? 'bg-emerald-500 text-white' 
               : 'bg-[#1C1917] text-white hover:bg-stone-800'

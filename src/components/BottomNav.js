@@ -30,9 +30,9 @@ export default function BottomNav() {
         </Link>
 
         {/* Scan Label - centered below the floating button */}
-        <div className="flex flex-col items-center pt-4">
+        {/* <div className="flex flex-col items-center pt-4">
           <span className={`text-[10px] font-medium tracking-widest uppercase ${pathname === '/scan' ? 'text-[#C5A059]' : 'text-stone-400'}`}>Scan</span>
-        </div>
+        </div> */}
 
         {/* Journal */}
         <Link 
